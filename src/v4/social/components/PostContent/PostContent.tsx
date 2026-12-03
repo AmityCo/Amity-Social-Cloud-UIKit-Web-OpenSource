@@ -780,9 +780,6 @@ export const PostContent = ({
                 <CommentButton
                   pageId={pageId}
                   componentId={componentId}
-                  commentsCount={
-                    style === AmityPostContentComponentStyle.FEED ? commentsCount : undefined
-                  }
                   buttonClassName={styles.postContent__reactionBar__leftPane__commentButton}
                   defaultIconClassName={styles.postContent__reactionBar__leftPane__icon}
                   imgIconClassName={styles.postContent__reactionBar__leftPane__iconImg}

@@ -35,7 +35,7 @@ interface CommentButtonProps {
 export function CommentButton({
   pageId = '*',
   componentId = '*',
-  commentsCount = 0,
+  commentsCount,
   buttonClassName,
   defaultIconClassName,
   imgIconClassName,
@@ -43,11 +43,12 @@ export function CommentButton({
   onPress = () => {},
 }: CommentButtonProps) {
   const elementId = 'comment_button';
-  const { accessibilityId, config, defaultConfig, isExcluded, uiReference } = useAmityElement({
-    pageId,
-    componentId,
-    elementId,
-  });
+  const { accessibilityId, config, defaultConfig, isExcluded, uiReference, resolveText } =
+    useAmityElement({
+      pageId,
+      componentId,
+      elementId,
+    });
 
   if (isExcluded) return null;
 
@@ -58,10 +59,10 @@ export function CommentButton({
           <div className={(clsx(styles.commentButton), buttonClassName)}>
             <CommentSvg className={clsx(styles.commentButton__icon, defaultIconClassName)} />
             <Typography.BodyBold
-              data-testid={`${pageId}/${componentId}/comment_count`}
+              data-testid={`${pageId}/${componentId}/comment_button_text`}
               className={clsx(styles.commentButton__text, commentsCountClassName)}
             >
-              {commentsCount}
+              {commentsCount ?? resolveText('amity_social_button_comment')}
             </Typography.BodyBold>
           </div>
         )}
