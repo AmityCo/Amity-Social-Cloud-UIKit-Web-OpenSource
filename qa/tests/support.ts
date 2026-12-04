@@ -29,3 +29,8 @@ export async function openMyProfileImages(page: Page, userId = QA_USER_ID) {
   await page.getByTestId('user-media-feed-tab-button').click();
   await page.getByTestId('chip-button-images').click();
 }
+
+export async function openHomeFeed(page: Page) {
+  await page.goto(story);
+  await page.locator('[data-testid$="/comment_button"]').first().waitFor();
+}
