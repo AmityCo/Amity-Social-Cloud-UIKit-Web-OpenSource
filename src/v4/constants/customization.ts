@@ -71,6 +71,7 @@ export const COMPONENT_ID = {
   DETAILED_MEDIA_ATTACHMENT: 'detailed_media_attachment',
   TOP_SEARCH_BAR: 'top_search_bar',
   COMMUNITY_SEARCH_RESULT: 'community_search_result',
+  POST_SEARCH_RESULT: 'post_search_result',
   COMMUNITY_FEED: 'community_feed',
   COMMUNITY_HEADER: 'community_header',
   INVITATION_BANNER: 'invitation_banner',
