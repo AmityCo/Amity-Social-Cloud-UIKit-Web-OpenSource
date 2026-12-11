@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { COMPONENT_ID } from '~/v4/constants/customization';
 import { EmptySearchResult } from '~/v4/social/internal-components/EmptySearchResult';
 import {
   AmityPostCategory,
@@ -32,7 +33,7 @@ export const PostSearchResult = ({
   onClosePopover,
   postCollection = [],
 }: PostSearchResultProps) => {
-  const componentId = 'post_search_result';
+  const componentId = COMPONENT_ID.POST_SEARCH_RESULT;
 
   const { themeStyles, accessibilityId, isExcluded } = useAmityComponent({ pageId, componentId });
 
@@ -40,14 +41,14 @@ export const PostSearchResult = ({
   const { AmitySocialGlobalSearchPageBehavior } = usePageBehavior();
   const { isDesktop } = useResponsive();
 
-  // Filter posts based on keyword in data.text
   const filteredPosts = React.useMemo(() => {
-    if (!keyword || keyword.trim() === '') {
+    if (!keyword?.startsWith('#')) {
       return postCollection;
     }
 
+    const searchTerm = keyword.slice(1).toLowerCase();
+
     return postCollection?.filter((post) => {
-      // Check if post has text data and contains the keyword
       if (
         post.dataType === 'text' &&
         post.data &&
@@ -56,22 +57,11 @@ export const PostSearchResult = ({
       ) {
         const postText = (post.data as { text: string }).text || '';
 
-        // For hashtag searches (starting with #), use exact word matching
-        if (keyword.startsWith('#')) {
-          const searchTerm = keyword.slice(1).toLowerCase(); // Remove # from search term
-          // Use the shared hashtag regex pattern for consistent matching
-          const hashtags = postText.matchAll(hashtagRegex);
-
-          for (const match of hashtags) {
-            if (match[1] && match[1].toLowerCase() === searchTerm) {
-              return true;
-            }
+        for (const match of postText.matchAll(hashtagRegex)) {
+          if (match[1]?.toLowerCase() === searchTerm) {
+            return true;
           }
-          return false;
         }
-
-        // For regular text searches, use partial matching
-        return postText.toLowerCase().includes(keyword.toLowerCase());
       }
       return false;
     });

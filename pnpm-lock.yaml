@@ -148,8 +148,8 @@ importers:
         version: 3.23.8
     devDependencies:
       '@amityco/ts-sdk':
-        specifier: ^7.35.0
-        version: 7.35.0
+        specifier: ^7.36.0
+        version: 7.36.0
       '@eslint/js':
         specifier: ^9.4.0
         version: 9.7.0
@@ -354,8 +354,8 @@ packages:
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
 
-  '@amityco/ts-sdk@7.35.0':
-    resolution: {integrity: sha512-eDyGJwVAjAe1zEYxlOkjzCsSg4FeLZLEQ4Gx2cSm2ROIGVfiTIWGdUbrU6nPPbSBR9qFsMTVlRTtj2RrCD1NnQ==}
+  '@amityco/ts-sdk@7.36.0':
+    resolution: {integrity: sha512-S109D0+HUN42U7GM7xJc8Jjmkhrn6Yf+GzpFnBiqZ+7Gt5Q0VrPs/F+z/eVuOW01/Awf3aApb20UyX2PjkoeKA==}
     engines: {node: '>=12', npm: '>=6'}
 
   '@ampproject/remapping@2.3.0':
@@ -8763,7 +8763,7 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@amityco/ts-sdk@7.35.0':
+  '@amityco/ts-sdk@7.36.0':
     dependencies:
       agentkeepalive: 4.6.0
       axios: 1.12.0(debug@4.4.1)
